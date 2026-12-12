@@ -1,0 +1,16 @@
+name: Staging apporval demo
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  staging:
+    name: Run simulated staging step
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Record approval result
+        run: |
+          echo "Staging step ran after approval.">> "$GITHUB_STEP_SUMMARY"
