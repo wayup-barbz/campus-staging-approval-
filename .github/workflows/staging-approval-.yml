@@ -1,0 +1,9 @@
+name: Stagingapproval demo
+on: workflow_dispatch
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: echo :Staging step run after approval." >> "$GITHUB_STEP_SUMMARY"
